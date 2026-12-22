@@ -34,3 +34,10 @@ The repository includes Vercel Python functions at `api/combos.py`, `api/confirm
 - Combo Studio: mood/time/budget optimization with optional sealed rescue offers.
 - Student Reels: opt-in video review prototype with a transparent moderation review step. Respectful critical reviews are allowed; no reward for positive opinions. Real shared video storage, ASR/multimodal AI moderation and consent/takedown enforcement are future work.
 - Hostel Hub: mock student-only rewards and opt-in zone/time batching. Each order remains separately labeled and sealed; no mixing of parcels or real money/checkout. Production requires campus/rider/merchant approvals and real routing economics.
+
+## CampusMix V2 experience
+- Glass navigation, responsive home, campus chooser, search and filterable server-generated combo cards, a four-step combo wizard and itemized demo bag.
+- Student Reels: vertical local-only video feed with replay, likes and consented uploads; only supplied text is checked, not the video or audio.
+- Hostel Hub: opt-in demo batch, individually sealed parcel labels and transparent fee and distance examples; animated confirmation/tracking is simulated.
+- Campus Arcade: free playable trivia, memory matching, budget challenge and daily missions with local-only points, streaks and badge progress; no purchases, prizes or real discounts.
+- All prices, restaurant data, delivery windows and rewards remain illustrative. The prototype never places real orders.

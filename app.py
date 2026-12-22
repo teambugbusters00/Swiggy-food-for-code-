@@ -8,13 +8,13 @@ import json, time, uuid, os
 
 MENUS = [
     ("Midnight Kitchen",15,21,["late","evening"],[
-        ("Veg pulao",65,"nog",["comfort","focus"],"🍚"),("Paneer wrap",75,"veg",["comfort","treat"],"🌯"),("Dal rice",60,"nog",["comfort","focus"],"🍛")],
+        ("Veg pulao",65,"nog",["comfort","focus"],"🍚"),("Paneer wrap",75,"veg",["comfort","treat","spicy"],"🌯"),("Dal rice",60,"nog",["comfort","focus"],"🍛")],
         [("Curd",18,"nog",["light","comfort"]),("Lime water",20,"nog",["light","focus"]),("Mini gulab jamun",23,"nog",["treat","comfort"])]),
     ("Campus Café",12,18,["lunch","evening","late"],[
         ("Veg sandwich",55,"veg",["light","focus"],"🥪"),("Aloo paratha",60,"nog",["comfort"],"🫓"),("Poha",50,"veg",["light","focus"],"🍲")],
         [("Buttermilk",20,"nog",["light","comfort"]),("Banana",12,"nog",["light","focus"]),("Tea",15,"nog",["focus","comfort"])]),
     ("Night Bites",18,28,["late","evening"],[
-        ("Veg noodles",76,"veg",["treat","comfort"],"🍜"),("Chole rice",70,"veg",["comfort"],"🍛")],
+        ("Veg noodles",76,"veg",["treat","comfort","spicy"],"🍜"),("Chole rice",70,"veg",["comfort","spicy"],"🍛")],
         [("Water",10,"nog",["light","focus"]),("Mini brownie",28,"veg",["treat"])])
 ]
 # sealed, custody verified, temperature eligible, merchant opted in, original buyer unrelated
@@ -24,7 +24,7 @@ RESCUE = [
     dict(id="r3",name="Temperature-risk ice cream",merchant="Night Bites",total=35,original=90,eta=10,expiry=20,diet="veg",moods=["treat"],times=["late"],sealed=True,verified=True,temp=False,radius=1.0,optin=True,unrelated=True,emoji="🍦"),
     dict(id="r4",name="Expired pack",merchant="Night Bites",total=40,original=99,eta=14,expiry=7,diet="veg",moods=["comfort"],times=["late"],sealed=True,verified=True,temp=True,radius=1,optin=True,unrelated=True,emoji="🍛")
 ]
-MOODS={"comfort","focus","light","treat"}
+MOODS={"comfort","focus","light","treat","spicy"}
 TIMES={"late","lunch","evening"}
 DIETS={"veg","nog","any"}
 def validate(q):
@@ -68,7 +68,7 @@ class Handler(BaseHTTPRequestHandler):
         path=urlparse(self.path).path
         if path=="/":
             self.reply(200,Path(__file__).with_name("index.html").read_bytes(),"text/html")
-        elif path in ("/reviews.html","/hostel.html"):
+        elif path in ("/reviews.html","/hostel.html","/rewards.html"):
             self.reply(200,Path(__file__).with_name(path[1:]).read_bytes(),"text/html")
         elif path in ("/hero.jpg","/dal.jpg","/paratha.jpg","/rescue.jpg","/wrap.jpg"): self.reply(200,Path(__file__).with_name(path[1:]).read_bytes(),"image/jpeg")
         elif path=="/api/health": self.reply(200,{"status":"ok","mode":"simulated"})
