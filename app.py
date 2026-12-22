@@ -68,6 +68,8 @@ class Handler(BaseHTTPRequestHandler):
         path=urlparse(self.path).path
         if path=="/":
             self.reply(200,Path(__file__).with_name("index.html").read_bytes(),"text/html")
+        elif path in ("/reviews.html","/hostel.html"):
+            self.reply(200,Path(__file__).with_name(path[1:]).read_bytes(),"text/html")
         elif path in ("/hero.jpg","/dal.jpg","/paratha.jpg","/rescue.jpg","/wrap.jpg"): self.reply(200,Path(__file__).with_name(path[1:]).read_bytes(),"image/jpeg")
         elif path=="/api/health": self.reply(200,{"status":"ok","mode":"simulated"})
         else: self.reply(404,{"error":"Not found"})
@@ -103,6 +105,12 @@ class Handler(BaseHTTPRequestHandler):
                     answer={"mode":"simulated","status":"demo_choice_recorded","option_id":cid,"name":option["name"],"total":option["total"],"message":"No real order or payment was made."}
                     item["confirmation"]=answer
                 self.reply(200,answer)
+            elif path=="/api/hostel":
+                from api.hostel import calculate
+                self.reply(200,calculate(q))
+            elif path=="/api/moderate":
+                from api.moderate import moderate
+                self.reply(200,{**moderate(q),"mode":"rule_based_text_only","video_screened":False})
             else: self.reply(404,{"error":"Not found"})
         except (ValueError,TypeError,KeyError) as e: self.reply(400,{"error":str(e)})
 if __name__=="__main__":

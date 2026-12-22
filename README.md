@@ -29,3 +29,8 @@ Hero image is AI-generated illustrative food photography, not a real restaurant 
 
 ## Vercel deployment
 The repository includes Vercel Python functions at `api/combos.py`, `api/confirm.py` and `api/health.py`. The original frontend and images are unchanged. The cloud confirmation uses an untrusted, self-contained demo quote revalidated against fixture inventory and a five-minute advisory expiration; it is not an authenticated reservation or payment token. Production would require signed credentials, verified live inventory and a durable order store. No real checkout is performed.
+
+## Campus ecosystem extensions
+- Combo Studio: mood/time/budget optimization with optional sealed rescue offers.
+- Student Reels: opt-in video review prototype with a transparent moderation review step. Respectful critical reviews are allowed; no reward for positive opinions. Real shared video storage, ASR/multimodal AI moderation and consent/takedown enforcement are future work.
+- Hostel Hub: mock student-only rewards and opt-in zone/time batching. Each order remains separately labeled and sealed; no mixing of parcels or real money/checkout. Production requires campus/rider/merchant approvals and real routing economics.
