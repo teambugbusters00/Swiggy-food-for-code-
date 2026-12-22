@@ -26,3 +26,6 @@ Environment variable PORT overrides port 8080.
 The proposed differentiation is dynamic same-merchant multi-item combo composition subject to hard all-in constraints, plus safe optional intact rescue inventory — not a claim that mood discovery or rescue themselves are novel. Keep repo private unless contest permits public showcase.
 
 Hero image is AI-generated illustrative food photography, not a real restaurant listing.
+
+## Vercel deployment
+The repository includes Vercel Python functions at `api/combos.py`, `api/confirm.py` and `api/health.py`. The original frontend and images are unchanged. The cloud confirmation uses an untrusted, self-contained demo quote revalidated against fixture inventory and a five-minute advisory expiration; it is not an authenticated reservation or payment token. Production would require signed credentials, verified live inventory and a durable order store. No real checkout is performed.
